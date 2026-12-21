@@ -1,176 +1,110 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
+.none {
+  display: none;
 }
+```[cite: 14]
 
-body {
-  background-color: #f4f6f9;
-  color: #333;
-  padding: 20px;
-}
+### Оновлений `script.js`
 
-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
+```javascript
+const cartItemsContainer = document.querySelector('#cart-items');
+const totalPriceEl = document.querySelector('#total-price');
 
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 20px;
-}
+window.addEventListener('click', function (event) {
+  let counter;
 
-@media (max-width: 768px) {
-  .container {
-    grid-template-columns: 1fr;
+  if (event.target.dataset.action === 'plus' || event.target.dataset.action === 'minus') {
+    const counterWrapper = event.target.closest('.counter-wrapper');
+    counter = counterWrapper.querySelector('[data-counter]');
+  }
+
+  if (event.target.dataset.action === 'plus') {
+    counter.innerText = ++counter.innerText;
+  }
+
+  if (event.target.dataset.action === 'minus') {
+    if (+counter.innerText > 1) {
+      counter.innerText = --counter.innerText;
+    } else if (event.target.closest('.cart-wrapper') && parseInt(counter.innerText) === 1) {
+      event.target.closest('.cart-item').remove();
+      toggleCartStatus();
+    }
+  }
+
+  if (event.target.hasAttribute('data-action') && event.target.closest('.cart-wrapper')) {
+    calcCartPrice();
+  }
+
+  if (event.target.hasAttribute('data-cart')) {
+    const card = event.target.closest('.card');
+
+    const productInfo = {
+      id: card.dataset.id,
+      imgSrc: card.querySelector('.card-img')?.innerText.trim() || '',
+      title: card.querySelector('.item-title').innerText,
+      price: card.querySelector('.price__currency').innerText,
+      counter: card.querySelector('[data-counter]').innerText,
+    };
+
+    const itemInCart = cartItemsContainer.querySelector(`[data-id="${productInfo.id}"]`);
+
+    if (itemInCart) {
+      const counterElement = itemInCart.querySelector('[data-counter]');
+      counterElement.innerText = parseInt(counterElement.innerText) + parseInt(productInfo.counter);
+    } else {
+      const cartItemHTML = `
+        <div class="cart-item" data-id="${productInfo.id}">
+          <div class="cart-item-title">${productInfo.imgSrc} ${productInfo.title}</div>
+          <div class="cart-item-row">
+            <div class="items counter-wrapper">
+              <div class="items_control" data-action="minus">-</div>
+              <div class="items_current" data-counter>${productInfo.counter}</div>
+              <div class="items_control" data-action="plus">+</div>
+            </div>
+            <div class="price"><span class="price__currency">${productInfo.price}</span> грн</div>
+          </div>
+        </div>
+      `;
+      cartItemsContainer.insertAdjacentHTML('beforeend', cartItemHTML);
+    }
+
+    card.querySelector('[data-counter]').innerText = '1';
+
+    toggleCartStatus();
+    calcCartPrice();
+  }
+});
+
+function toggleCartStatus() {
+  const cartWrapper = document.querySelector('.cart-wrapper');
+  const cartEmptyBadge = document.querySelector('[data-cart-empty]');
+  const itemsInCart = cartWrapper.querySelectorAll('.cart-item').length;
+
+  if (itemsInCart > 0) {
+    cartEmptyBadge.classList.add('none');
+  } else {
+    cartEmptyBadge.classList.remove('none');
   }
 }
 
-h2 {
-  margin-bottom: 15px;
-  font-size: 20px;
-  color: #222;
-}
+function calcCartPrice() {
+  const cartWrapper = document.querySelector('.cart-wrapper');
+  const priceElements = cartWrapper.querySelectorAll('.cart-item .price__currency');
+  let priceTotal = 0;
 
-/* Карточки товаров */
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 15px;
-}
+  priceElements.forEach(function (item) {
+    const amountEl = item.closest('.cart-item').querySelector('[data-counter]');
+    priceTotal += parseInt(item.innerText) * parseInt(amountEl.innerText);
+  });
 
-.card {
-  background: #fff;
-  border-radius: 10px;
-  padding: 15px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  totalPriceEl.innerText = priceTotal;
 }
+```[cite: 13, 14]
 
-.card-img {
-  height: 120px;
-  background: #e9ecef;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40px;
-  margin-bottom: 10px;
-}
+---
 
-.item-title {
-  font-size: 16px;
-  margin-bottom: 5px;
-}
+### Як оновити сайт і яке посилання здати
 
-.price {
-  font-weight: bold;
-  color: #0d6efd;
-  margin-bottom: 12px;
-}
-
-/* Счетчик */
-.details-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.items.counter-wrapper {
-  display: flex;
-  align-items: center;
-  background: #f1f3f5;
-  border-radius: 6px;
-  overflow: hidden;
-  width: 110px;
-}
-
-.items_control {
-  width: 35px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-weight: bold;
-  user-select: none;
-  transition: background 0.2s;
-}
-
-.items_control:hover {
-  background: #0d6efd;
-  color: #fff;
-}
-
-.items_current {
-  flex: 1;
-  text-align: center;
-  font-weight: bold;
-}
-
-.btn-cart {
-  width: 100%;
-  padding: 9px;
-  background: #0d6efd;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: background 0.2s;
-}
-
-.btn-cart:hover {
-  background: #0b5ed7;
-}
-
-/* Корзина */
-.cart-wrapper {
-  background: #fff;
-  border-radius: 10px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  height: fit-content;
-}
-
-.cart-item {
-  border-bottom: 1px solid #eee;
-  padding: 10px 0;
-}
-
-.cart-item:last-child {
-  border-bottom: none;
-}
-
-.cart-item-title {
-  font-weight: bold;
-  margin-bottom: 5px;
-}
-
-.cart-item-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.cart-empty {
-  color: #777;
-  font-size: 14px;
-}
-
-.cart-total {
-  margin-top: 15px;
-  padding-top: 15px;
-  border-top: 2px solid #eee;
-  display: flex;
-  justify-content: space-between;
-  font-weight: bold;
-  font-size: 18px;
-}
+* Оновіть `style.css` і `script.js` у репозиторії `maks_shop` на GitHub через **Edit this file** та натисніть **Commit changes**[cite: 6, 8].
+* Зачекайте 1–2 хвилини, щоб GitHub Pages оновив сайт[cite: 7, 8].
+* Відправте посилання саме на опублікований сайт (не на репозиторій чи файли):
+  `[https://fookus-code.github.io/maks_shop/](https://fookus-code.github.io/maks_shop/)`[cite: 8]
