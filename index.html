@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мій Інтернет-магазин</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Інтернет-магазин техніки</h1>
+  </header>
+
+  <div class="container">
+    <!-- Колонка КАРТОЧКИ ТОВАРІВ -->
+    <section>
+      <h2>Карточки товарів</h2>
+      <div class="products-grid">
+
+        <!-- Товар 1 -->
+        <div class="card" data-id="01">
+          <div>
+            <div class="card-img">🎧</div>
+            <h3 class="item-title">Бездротові навушники</h3>
+            <div class="price"><span class="price__currency">1500</span> грн</div>
+          </div>
+          <div>
+            <div class="details-wrapper">
+              <div class="items counter-wrapper">
+                <div class="items_control" data-action="minus">-</div>
+                <div class="items_current" data-counter>1</div>
+                <div class="items_control" data-action="plus">+</div>
+              </div>
+            </div>
+            <button data-cart class="btn-cart">У кошик</button>
+          </div>
+        </div>
+
+        <!-- Товар 2 -->
+        <div class="card" data-id="02">
+          <div>
+            <div class="card-img">⌨️</div>
+            <h3 class="item-title">Механічна клавіатура</h3>
+            <div class="price"><span class="price__currency">2400</span> грн</div>
+          </div>
+          <div>
+            <div class="details-wrapper">
+              <div class="items counter-wrapper">
+                <div class="items_control" data-action="minus">-</div>
+                <div class="items_current" data-counter>1</div>
+                <div class="items_control" data-action="plus">+</div>
+              </div>
+            </div>
+            <button data-cart class="btn-cart">У кошик</button>
+          </div>
+        </div>
+
+        <!-- Товар 3 -->
+        <div class="card" data-id="03">
+          <div>
+            <div class="card-img">🖱️</div>
+            <h3 class="item-title">Ігрова мишка</h3>
+            <div class="price"><span class="price__currency">950</span> грн</div>
+          </div>
+          <div>
+            <div class="details-wrapper">
+              <div class="items counter-wrapper">
+                <div class="items_control" data-action="minus">-</div>
+                <div class="items_current" data-counter>1</div>
+                <div class="items_control" data-action="plus">+</div>
+              </div>
+            </div>
+            <button data-cart class="btn-cart">У кошик</button>
+          </div>
+        </div>
+
+        <!-- Товар 4 -->
+        <div class="card" data-id="04">
+          <div>
+            <div class="card-img">⌚</div>
+            <h3 class="item-title">Смарт-годинник</h3>
+            <div class="price"><span class="price__currency">3200</span> грн</div>
+          </div>
+          <div>
+            <div class="details-wrapper">
+              <div class="items counter-wrapper">
+                <div class="items_control" data-action="minus">-</div>
+                <div class="items_current" data-counter>1</div>
+                <div class="items_control" data-action="plus">+</div>
+              </div>
+            </div>
+            <button data-cart class="btn-cart">У кошик</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Колонка КОШИК -->
+    <aside class="cart-wrapper">
+      <h2>Кошик</h2>
+      <div class="cart-items" id="cart-items">
+        <p class="cart-empty" data-cart-empty>Кошик порожній</p>
+      </div>
+      <div class="cart-total">
+        <span>Разом:</span>
+        <span><span id="total-price">0</span> грн</span>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
