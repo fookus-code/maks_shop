@@ -26,15 +26,19 @@ window.addEventListener('click', function (event) {
     calcCartPrice();
   }
 
+  // Наповнення кошика товарів (Завдання 2)
   if (event.target.hasAttribute('data-cart')) {
     const card = event.target.closest('.card');
 
     const productInfo = {
       id: card.dataset.id,
+      imgSrc: card.querySelector('.card-img')?.innerText.trim() || '',
       title: card.querySelector('.item-title').innerText,
       price: card.querySelector('.price__currency').innerText,
       counter: card.querySelector('[data-counter]').innerText,
     };
+
+    console.log(productInfo);
 
     const itemInCart = cartWrapper.querySelector(`[data-id="${productInfo.id}"]`);
 
@@ -44,7 +48,7 @@ window.addEventListener('click', function (event) {
     } else {
       const cartItemHTML = `
         <div class="cart-item" data-id="${productInfo.id}">
-          <div class="cart-item-title">${productInfo.title}</div>
+          <div class="cart-item-title">${productInfo.imgSrc} ${productInfo.title}</div>
           <div class="cart-item-row">
             <div class="items counter-wrapper">
               <div class="items_control" data-action="minus">-</div>
@@ -58,6 +62,7 @@ window.addEventListener('click', function (event) {
       cartWrapper.insertAdjacentHTML('beforeend', cartItemHTML);
     }
 
+    // Скидаємо лічильник на картці товару назад на 1
     card.querySelector('[data-counter]').innerText = '1';
 
     toggleCartStatus();
