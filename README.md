@@ -1,1 +1,0 @@
-# maks_shop
