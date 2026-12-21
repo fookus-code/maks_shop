@@ -14,19 +14,18 @@ window.addEventListener('click', function (event) {
   }
 
   if (event.target.dataset.action === 'minus') {
-    if (parseInt(counter.innerText) > 1) {
+    if (+counter.innerText > 1) {
       counter.innerText = --counter.innerText;
-    } else if (event.target.closest('.cart-items') && parseInt(counter.innerText) === 1) {
+    } else if (event.target.closest('.cart-wrapper') && parseInt(counter.innerText) === 1) {
       event.target.closest('.cart-item').remove();
       toggleCartStatus();
     }
   }
 
-  if (event.target.hasAttribute('data-action') && event.target.closest('.cart-items')) {
+  if (event.target.hasAttribute('data-action') && event.target.closest('.cart-wrapper')) {
     calcCartPrice();
   }
 
-  // Наповнення кошика товарів (Завдання 2)
   if (event.target.hasAttribute('data-cart')) {
     const card = event.target.closest('.card');
 
@@ -62,7 +61,6 @@ window.addEventListener('click', function (event) {
       cartWrapper.insertAdjacentHTML('beforeend', cartItemHTML);
     }
 
-    // Скидаємо лічильник на картці товару назад на 1
     card.querySelector('[data-counter]').innerText = '1';
 
     toggleCartStatus();
@@ -91,3 +89,13 @@ function calcCartPrice() {
 
   totalPriceEl.innerText = totalPrice;
 }
+```[cite: 12]
+
+---
+
+### Як оновити сайт і яке посилання відправити
+
+* Відкрийте файл `script.js` у вашому репозиторії `maks_shop` на GitHub, натисніть **Edit this file** (іконка олівця), вставте оновлений код і натисніть **Commit changes**[cite: 6].
+* Зачекайте 1–2 хвилини, поки GitHub Pages оновить опубліковану версію (можна перевірити у вкладці **Settings → Pages**)[cite: 7, 8].
+* Для здачі завдання відправляйте саме **посилання на готовий сайт** (GitHub Pages), а не на репозиторій або окремі файли:
+  `[https://fookus-code.github.io/maks_shop/](https://fookus-code.github.io/maks_shop/)`[cite: 8]
